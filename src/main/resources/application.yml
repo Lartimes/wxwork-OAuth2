@@ -1,0 +1,42 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: @artifactId@
+
+  data:
+    redis:
+      port: 6378
+      host: localhost
+      password: qwchat9527
+qw:
+  oauth2:
+    #以自己的应用和企业信息为准，替换下内容
+    registration:
+      qwchat-client:
+        provider: qw
+        clientName: qwchat-client
+        clientId: AAA
+        client-secret: AAA
+        authorizationGrantType: authorization_code
+        redirectUri: http://你的可信域名/login/oauth2/code/qwchat-client
+        scope:
+          - snsapi_privateinfo
+    #        - snsapi_base
+    #      qwchat-client2 ....
+    provider:
+      qwchat-client: #需要与registration一致
+        authorization-uri: https://open.weixin.qq.com/connect/oauth2/authorize
+        token-uri: https://qyapi.weixin.qq.com/cgi-bin/service/auth/getuserinfo3rd
+        user-info-uri: https://qyapi.weixin.qq.com/cgi-bin/service/auth/getuserdetail3rd
+        user-name-attribute: open_userid
+        #open_userid \ openid
+    success-urls:
+      qwchat-client: http://www.baidu.com/
+token:
+  auth:
+    token:
+      expire:
+        seconds: 18000
+      secret-key: SecretKey012345678901234567890123456789012345678901234567890123456789
