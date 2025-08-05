@@ -1,5 +1,7 @@
 # SpringSecurity6 整合 企业微信OAuth2
 
+关键词占位:                                             
+spring security 整合 企业微信 oauth2 OAuth2
 SpringSecurity6 整合 企业微信OAuth2
 spring 整合 OAuth2
 spring 整合 企业微信 OAuth2
